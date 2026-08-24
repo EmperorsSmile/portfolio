@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Ratio | Webtoon Artist & Illustrator</title>
+    <style>
+        :root {
+            --bg-color: #f7ede2;
+            --card-bg: #ffffff;
+            --accent-purple: #e6e1f3;
+            --accent-yellow: #fcd535;
+            --text-dark: #2b2d42;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 3px solid var(--text-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: #ff6b81; }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background-color: var(--accent-purple);
+            border: 3px solid var(--text-dark);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 4px 4px 0px var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        .profile-card h1 { margin: 0 0 10px 0; font-size: 32px; }
+        .profile-card p { margin: 5px 0; font-size: 16px; line-height: 1.5; }
+
+        /* Category Filter Buttons */
+        .filter-nav {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            border: 2px solid var(--text-dark);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--text-dark);
+            transition: transform 0.1s;
+        }
+
+        .filter-btn:hover { background-color: var(--accent-yellow); }
+        .filter-btn:active, .filter-btn.active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--text-dark);
+            background-color: var(--accent-yellow);
+        }
+
+        /* Responsive Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background-color: var(--card-bg);
+            border: 3px solid var(--text-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 4px 4px 0px var(--text-dark);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .gallery-item:hover { transform: translateY(-3px); }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .item-caption {
+            padding: 12px;
+            border-top: 2px solid var(--text-dark);
+            background: #fafafa;
+        }
+
+        .item-caption h3 { margin: 0 0 4px 0; font-size: 16px; }
+        .item-caption p { margin: 0; font-size: 13px; opacity: 0.8; }
+
+        /* Load More Button Styling */
+        .load-more-container {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .load-more-btn {
+            background-color: var(--accent-yellow);
+            border: 3px solid var(--text-dark);
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-dark);
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--text-dark);
+            transition: transform 0.1s;
+        }
+
+        .load-more-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--text-dark);
+        }
+
+        footer { text-align: center; padding: 40px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GOLDEN RATIO</div>
+        <nav>
+            <a href="#work">Portfolio</a>
+            <a href="#about">About</a>
+            <a href="mailto:nova369infinity@gmail.com">Contact</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <section id="about" class="profile-card">
+            <h1>GOLDEN RATIO</h1>
+            <p><strong>Comic Artist | Lineartist | Webtoon Assistant</strong></p>
+            <p>Specializing in detailed character art, sequential storytelling layouts, dynamic linework, and webcomic production pipelines.</p>
+        </section>
+
+        <div class="filter-nav">
+            <button class="filter-btn active" onclick="filterGallery('all', event)">All Work</button>
+            <button class="filter-btn" onclick="filterGallery('webtoon', event)">Webcomics & Storyboards</button>
+            <button class="filter-btn" onclick="filterGallery('lineart', event)">Lineart Services</button>
+            <button class="filter-btn" onclick="filterGallery('flatter', event)">Flatter & Base Color</button>
+            <button class="filter-btn" onclick="filterGallery('chibi', event)">Chibis & Emotes</button>
+            <button class="filter-btn" onclick="filterGallery('illustration', event)">Illustrations & Splash Art</button>
+        </div>
+
+        <section id="work">
+            <div class="gallery-grid">
+                
+                <div class="gallery-item" data-category="webtoon">
+                    <img src="della.jpg" alt="Webtoon Panel Sample">
+                    <div class="item-caption">
+                        <h3>Act 3: The wisest of All</h3>
+                        <p>Sequential Layout & Storytelling</p>
+                    </div>
+                </div>
+                  <div class="gallery-item" data-category="lineart">
+                    <img src="lineart.png" alt="Lineart Sample">
+                    <div class="item-caption">
+                        <h3>Clean Linework Demo</h3>
+                        <p>Vector Inking & Cleanups</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="flatter">
+                    <img src="flats.png" alt="Flatter Service Sample">
+                    <div class="item-caption">
+                        <h3>Flat Color Separation</h3>
+                        <p>Production-Ready Base Coloring</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="chibi">
+                    <img src="face.jpeg" alt="Chibi Character Sheet">
+                    <div class="item-caption">
+                        <h3>Chibi Asset Pack</h3>
+                        <p>Stylized Expressive Artwork</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="illustration">
+                    <img src="ceasar.jpg" alt="Ceasar Val-Solarys Illustration">
+                    <div class="item-caption">
+                        <h3>Ceasar Val-Solarys</h3>
+                        <p>Atmospheric Character Rendering</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="illustration">
+                    <img src="stella.jpeg" alt="Full Splash Art Sample 2">
+                    <div class="item-caption">
+                        <h3>Celestial Horizon</h3>
+                        <p>Splash Art & Background Lighting</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="illustration">
+                    <img src="aramis.png" alt="Full Splash Art Sample 3">
+                    <div class="item-caption">
+                        <h3>Character Concept Render</h3>
+                        <p>Full Character & Outfit Splash Art</p>
+                    </div>
+                </div>
+<div class="gallery-item" data-category="webtoon">
+                    <img src="della2.png" alt="Webtoon Panel Sample">
+                    <div class="item-caption">
+                        <h3>Act 1: A Heart's Choice</h3>
+                        <p>Sequential Layout & Storytelling</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="webtoon">
+                    <img src="della3.png" alt="Webtoon Panel Sample">
+                    <div class="item-caption">
+                        <h3>Act 1: A Heart's Choice</h3>
+                        <p>Sequential Layout & Storytelling</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="webtoon">
+                    <img src="jim.jpg" alt="Webtoon Panel Sample">
+                    <div class="item-caption">
+                        <h3>Act 3: The wisest of All</h3>
+                        <p>Sequential Layout & Storytelling</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="lineart">
+                    <img src="mei.jpeg" alt="Lineart Sample">
+                    <div class="item-caption">
+                        <h3>Clean Linework Demo</h3>
+                        <p>Vector Inking & Cleanups</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="chibi">
+                    <img src="cyrene.jpg" alt="Chibi Character Sheet">
+                    <div class="item-caption">
+                        <h3>Chibi Asset Pack</h3>
+                        <p>Stylized Expressive Artwork</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="flatter">
+                    <img src="flat.png" alt="Flatter Service Sample">
+                    <div class="item-caption">
+                        <h3>Flat Color Separation</h3>
+                        <p>Production-Ready Base Coloring</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="lineart">
+                    <img src="line.jpeg" alt="Lineart Sample">
+                    <div class="item-caption">
+                        <h3>Clean Linework Demo</h3>
+                        <p>Vector Inking & Cleanups</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="flatter">
+                    <img src="flatt.jpeg" alt="Flatter Service Sample">
+                    <div class="item-caption">
+                        <h3>Flat Color Separation</h3>
+                        <p>Production-Ready Base Coloring</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="chibi">
+                    <img src="full.jpeg" alt="Chibi Character Sheet">
+                    <div class="item-caption">
+                        <h3>Chibi Asset Pack</h3>
+                        <p>Stylized Expressive Artwork</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="chibi">
+                    <img src="half.jpeg" alt="Chibi Character Sheet">
+                    <div class="item-caption">
+                        <h3>Chibi Asset Pack</h3>
+                        <p>Stylized Expressive Artwork</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="webtoon">
+                    <img src="refs.jpg" alt="Webtoon Panel Sample">
+                    <div class="item-caption">
+                        <h3>Character versatility sheet</h3>
+                        <p>Sequential Layout & Storytelling</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more-container">
+                <button id="load-more-btn" class="load-more-btn" onclick="toggleLoadMore()">Load More Work</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© Golden Ratio — Available for Publishing & Production Roles</p>
+    </footer>
+
+    <div id="lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; justify-content:center; align-items:center; cursor:pointer;" onclick="this.style.display='none'">
+        <img id="lightbox-img" style="max-width:90%; max-height:90%; border:3px solid #fff; border-radius:8px;">
+    </div>
+
+    <script>
+        const INITIAL_LIMIT = 6;
+        let isExpanded = false;
+        let currentCategory = 'all';
+
+        // Initialize state on DOM load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDisplay();
+        });
+
+        // Lightbox functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'IMG' && e.target.closest('.gallery-item')) {
+                document.getElementById('lightbox').style.display = 'flex';
+                document.getElementById('lightbox-img').src = e.target.getAttribute('src');
+            }
+        });
+
+        // Gallery Filter functionality
+        function filterGallery(category, evt) {
+            currentCategory = category;
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (evt) evt.target.classList.add('active');
+
+            updateDisplay();
+        }
+
+        // Toggle Load More / Show Less
+        function toggleLoadMore() {
+            isExpanded = !isExpanded;
+            updateDisplay();
+        }
+
+        // Core rendering controller
+        function updateDisplay() {
+            const items = document.querySelectorAll('.gallery-item');
+            const loadBtnContainer = document.querySelector('.load-more-container');
+            const loadBtn = document.getElementById('load-more-btn');
+
+            if (currentCategory !== 'all') {
+                // Show all items in specific categories, hide pagination toggle
+                items.forEach(item => {
+                    if (item.getAttribute('data-category') === currentCategory) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                loadBtnContainer.style.display = 'none';
+            } else {
+                // Handle "All Work" tab with initial limit
+                let visibleCount = 0;
+                items.forEach((item, index) => {
+                    if (isExpanded || index < INITIAL_LIMIT) {
+                        item.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Toggle button state based on item count
+                if (items.length > INITIAL_LIMIT) {
+                    loadBtnContainer.style.display = 'block';
+                    loadBtn.innerText = isExpanded ? 'Show Less' : 'Load More Work';
+                } else {
+                    loadBtnContainer.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
